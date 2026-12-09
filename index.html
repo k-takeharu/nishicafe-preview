@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="西荻窪のカフェを、ひとり時間・静かさ・作業・子連れなど、今日の過ごし方から探せるカフェ検索サイト。">
+  <meta name="theme-color" content="#173f35">
+  <title>にしカフェ｜今日の過ごし方から、西荻窪のカフェを探す</title>
+  <link rel="preload" href="assets/nishicafe-hero.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="saved-cafes.js"></script>
+  <script defer src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"にしカフェ",
+    "description":"利用シーンと設備から探せる西荻窪のカフェ検索サイト",
+    "inLanguage":"ja",
+    "potentialAction":{"@type":"SearchAction","target":"?q={search_term_string}","query-input":"required name=search_term_string"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#results">検索結果へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="にしカフェ ホーム">
+      <span class="brand-mark" aria-hidden="true">に</span>
+      <span>にしカフェ<small>NISHI-OGIKUBO CAFÉ FINDER</small></span>
+    </a>
+    <nav class="fixed-tabs" aria-label="メインナビゲーション">
+      <a class="fixed-tab-secondary" href="#finder">条件から探す</a>
+      <a class="fixed-tab-secondary" href="#guide">選び方</a>
+      <button class="saved-link" type="button" data-saved-filter aria-label="保存したカフェを表示">
+        保存 <span class="saved-count" aria-live="polite">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="木漏れ日の差すカフェで、コーヒーとタルトと本を楽しむ様子"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="kicker">TOKYO · NISHI-OGIKUBO</p>
+        <h1 id="hero-title">今日は、どんな<span class="mobile-only"><br></span>時間を<br>過ごしたい？</h1>
+        <p>「静か」「ひとり」「子どもと一緒」。店名より先に、<br class="desktop-only">いまの気分から西荻窪の一軒を探せます。</p>
+        <a class="hero-button" href="#finder">今日のカフェを探す</a>
+      </div>
+      <div class="hero-note"><span>β</span> まずは8軒のサンプルで、探し方を体験</div>
+    </section>
+
+    <section class="mood-section" aria-labelledby="mood-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker dark">QUICK FIND</p>
+          <h2 id="mood-title">今の気分から、さっと選ぶ</h2>
+        </div>
+        <p>迷ったらここから。よくある休日の過ごし方で、条件をまとめて設定します。</p>
+      </div>
+      <div class="mood-grid">
+        <button class="mood-card mood-solo" type="button" data-preset="solo">
+          <span class="mood-icon" aria-hidden="true">◌</span>
+          <span><strong>ひとりで、ひと息</strong><small>静かめ · 一人で入りやすい</small></span>
+        </button>
+        <button class="mood-card mood-work" type="button" data-preset="work">
+          <span class="mood-icon" aria-hidden="true">⌁</span>
+          <span><strong>1時間だけ集中</strong><small>Wi-Fi · 電源 · 作業向き</small></span>
+        </button>
+        <button class="mood-card mood-family" type="button" data-preset="family">
+          <span class="mood-icon" aria-hidden="true">○○</span>
+          <span><strong>子どもと気兼ねなく</strong><small>ベビーカー · ゆったり席</small></span>
+        </button>
+        <button class="mood-card mood-sweets" type="button" data-preset="sweets">
+          <span class="mood-icon" aria-hidden="true">◇</span>
+          <span><strong>甘いものを目当てに</strong><small>季節のスイーツ · 2人にも</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="finder" id="finder" aria-labelledby="finder-title">
+      <div class="finder-inner">
+        <div class="finder-intro">
+          <p class="kicker">CAFÉ FINDER</p>
+          <h2 id="finder-title">今日の条件を教えてください。</h2>
+          <p>複数選択できます。すべての条件に合うカフェだけを表示します。</p>
+        </div>
+
+        <form class="filters" id="filters" aria-label="カフェの絞り込み条件">
+          <div class="search-row">
+            <label class="search-box">
+              <span class="sr-only">店名・特徴で検索</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+              <input id="search" type="search" placeholder="店名・メニュー・特徴で検索">
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">並び順</span>
+              <select id="sort">
+                <option value="recommended">おすすめ順</option>
+                <option value="distance">駅から近い順</option>
+                <option value="price">予算が低い順</option>
+                <option value="freshness">確認日が新しい順</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>誰と・何をする？</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="scene" value="solo"><span>ひとり</span></label>
+              <label class="chip"><input type="checkbox" name="scene" value="friend"><span>友人と</span></label>
+              <label class="chip"><input type="checkbox" name="scene" value="family"><span>子どもと</span></label>
+              <label class="chip"><input type="checkbox" name="scene" value="work"><span>仕事・勉強</span></label>
+              <label class="chip"><input type="checkbox" name="scene" value="date"><span>デート</span></label>
+              <label class="chip"><input type="checkbox" name="scene" value="sweets"><span>スイーツ</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>譲れない条件は？</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="feature" value="quiet"><span>静かめ</span></label>
+              <label class="chip"><input type="checkbox" name="feature" value="wifi"><span>Wi-Fi</span></label>
+              <label class="chip"><input type="checkbox" name="feature" value="power"><span>電源</span></label>
+              <label class="chip"><input type="checkbox" name="feature" value="stroller"><span>ベビーカー</span></label>
+              <label class="chip"><input type="checkbox" name="feature" value="counter"><span>カウンター席</span></label>
+              <label class="chip"><input type="checkbox" name="feature" value="night"><span>19時以降</span></label>
+            </div>
+          </fieldset>
+
+          <div class="range-grid">
+            <label>
+              <span>駅から</span>
+              <select id="distance">
+                <option value="99">何分でも</option>
+                <option value="3">徒歩3分以内</option>
+                <option value="5">徒歩5分以内</option>
+                <option value="10">徒歩10分以内</option>
+              </select>
+            </label>
+            <label>
+              <span>予算</span>
+              <select id="budget">
+                <option value="9999">指定なし</option>
+                <option value="1000">1,000円以内</option>
+                <option value="1500">1,500円以内</option>
+                <option value="2000">2,000円以内</option>
+              </select>
+            </label>
+            <button class="clear-button" type="reset">条件をクリア</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="results-section" id="results" aria-labelledby="results-title">
+      <div class="results-bar">
+        <div>
+          <p class="kicker dark">MATCHES</p>
+          <h2 id="results-title"><span id="result-count">8</span>軒が見つかりました</h2>
+        </div>
+        <p id="result-summary" aria-live="polite">条件を選ぶと、ぴったりの店に絞れます。</p>
+      </div>
+
+      <div class="demo-notice" role="note">
+        <strong>プロトタイプ掲載情報</strong>
+        <span>検索体験を確認するためのサンプル店舗も掲載しています。出典は各店舗の詳細をご確認ください。</span>
+      </div>
+
+      <div class="cafe-grid" id="cafe-grid">
+                <article class="cafe-card" data-id="dongurisha" data-scenes="solo,friend,date" data-features="night" data-distance="3" data-price="9999" data-date="2026-12-09" data-search="どんぐり舎 喫茶店 コーヒー トースト 山小屋 現金 西荻窪駅北口 テイクアウト">
+          <div class="card-visual visual-one"><span>山小屋のような喫茶店</span><button class="save-button" type="button" data-save="dongurisha" data-cafe-name="どんぐり舎" aria-label="どんぐり舎を保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="new-badge">駅近</span><span>駅から徒歩3分</span></div>
+            <h3>どんぐり舎</h3>
+            <p class="card-lead">山小屋のような、やや暗めの喫茶店。コーヒーやトーストとともに、会話にもひとり時間にも浸れる。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>喫茶店</li><li>山小屋風</li><li>ひとり・会話</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>未確認</dd></div><div><dt>営業時間</dt><dd>10:00–20:30</dd></div><div><dt>定休日</dt><dd>第2・第4水曜日</dd></div><div><dt>主なメニュー</dt><dd>コーヒー / トースト</dd></div><div><dt>支払い</dt><dd>現金のみ</dd></div><div><dt>席数</dt><dd>21席</dd></div><div><dt>設備</dt><dd>Wi-Fi・電源なし</dd></div><div><dt>作業利用</dt><dd>PC作業には不向きそう</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.12.09</span><a href="cafes/dongurisha.html" aria-label="どんぐり舎を詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="komorebi" data-scenes="family,friend,sweets" data-features="stroller" data-distance="7" data-price="1600" data-date="2026-11-08" data-search="木もれびスタンド 焼き菓子 キッシュ 子連れ ベビーカー">
+          <div class="card-visual visual-two"><span>親子の寄り道に</span><button class="save-button" type="button" data-save="komorebi" data-cafe-name="木もれびスタンド" aria-label="木もれびスタンドを保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="new-badge">親子で</span><span>駅から徒歩7分</span></div>
+            <h3>木もれびスタンド</h3>
+            <p class="card-lead">広めの通路とベンチ席。焼き菓子を囲んで気兼ねなく過ごせる一軒。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>子どもと</li><li>ベビーカー</li><li>焼き菓子</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥900–1,600</dd></div><div><dt>席</dt><dd>テーブル / ベンチ</dd></div><div><dt>設備</dt><dd>ベビーカー可</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.11.08</span><a href="cafes/komorebi.html" aria-label="木もれびスタンドを詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="nishi-bake" data-scenes="friend,date,sweets" data-features="night" data-distance="3" data-price="1800" data-date="2026-11-15" data-search="Nishi Bake Room 季節 タルト スコーン 紅茶 夜カフェ">
+          <div class="card-visual visual-three"><span>季節をひと皿</span><button class="save-button" type="button" data-save="nishi-bake" data-cafe-name="Nishi Bake Room" aria-label="Nishi Bake Roomを保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="editor-pick">スイーツ目当て</span><span>駅から徒歩3分</span></div>
+            <h3>Nishi Bake Room</h3>
+            <p class="card-lead">旬の果物を使ったタルトと香り高い紅茶。夕方の待ち合わせにも。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>スイーツ</li><li>2人で</li><li>夜カフェ</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥1,200–1,800</dd></div><div><dt>席</dt><dd>テーブル / ソファ</dd></div><div><dt>営業時間</dt><dd>20:30まで</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.11.15</span><a href="cafes/nishi-bake.html" aria-label="Nishi Bake Roomを詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="ito" data-scenes="solo,work" data-features="wifi,power,counter,night" data-distance="2" data-price="1000" data-date="2026-11-10" data-search="糸口コーヒー 駅近 電源 Wi-Fi 作業 サンドイッチ">
+          <div class="card-visual visual-four"><span>すき間時間の味方</span><button class="save-button" type="button" data-save="ito" data-cafe-name="糸口コーヒー" aria-label="糸口コーヒーを保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="new-badge">駅近</span><span>駅から徒歩2分</span></div>
+            <h3>糸口コーヒー</h3>
+            <p class="card-lead">予定の合間に立ち寄りやすい。短時間の作業にも頼れる駅近コーヒースタンド。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>作業</li><li>Wi-Fi</li><li>電源</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥600–1,000</dd></div><div><dt>席</dt><dd>カウンター中心</dd></div><div><dt>営業時間</dt><dd>21:00まで</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.11.10</span><a href="cafes/ito.html" aria-label="糸口コーヒーを詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="tsubame" data-scenes="solo,friend,date" data-features="quiet,counter" data-distance="9" data-price="1400" data-date="2026-11-02" data-search="つばめ喫茶 レトロ ナポリタン クリームソーダ 静か">
+          <div class="card-visual visual-five"><span>路地裏の純喫茶</span><button class="save-button" type="button" data-save="tsubame" data-cafe-name="つばめ喫茶" aria-label="つばめ喫茶を保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="editor-pick">西荻らしさ</span><span>駅から徒歩9分</span></div>
+            <h3>つばめ喫茶</h3>
+            <p class="card-lead">古い家具とやわらかな照明。散歩の途中で見つけたい、路地裏の純喫茶。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>ひとり</li><li>静かめ</li><li>デート</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥800–1,400</dd></div><div><dt>席</dt><dd>カウンター / テーブル</dd></div><div><dt>名物</dt><dd>固めプリン</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.11.02</span><a href="cafes/tsubame.html" aria-label="つばめ喫茶を詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="sora" data-scenes="family,friend" data-features="stroller,wifi" data-distance="5" data-price="1900" data-date="2026-10-30" data-search="空色ダイニング ランチ キッズ 子連れ ソファ">
+          <div class="card-visual visual-six"><span>ゆったりランチ</span><button class="save-button" type="button" data-save="sora" data-cafe-name="空色ダイニング" aria-label="空色ダイニングを保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="new-badge">ランチ</span><span>駅から徒歩5分</span></div>
+            <h3>空色ダイニング</h3>
+            <p class="card-lead">ソファ席とシェアしやすいランチ。家族でゆっくり話せる明るい空間。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>子どもと</li><li>ソファ</li><li>ランチ</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥1,300–1,900</dd></div><div><dt>席</dt><dd>テーブル / ソファ</dd></div><div><dt>設備</dt><dd>Wi-Fi · ベビーカー可</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.10.30</span><a href="cafes/sora.html" aria-label="空色ダイニングを詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="sumire" data-scenes="solo,date,sweets" data-features="quiet" data-distance="6" data-price="1500" data-date="2026-11-17" data-search="菫菓子店 チーズケーキ ハーブティー 静か ご褒美">
+          <div class="card-visual visual-seven"><span>自分への小さなご褒美</span><button class="save-button" type="button" data-save="sumire" data-cafe-name="菫菓子店" aria-label="菫菓子店を保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="editor-pick">新着確認</span><span>駅から徒歩6分</span></div>
+            <h3>菫菓子店</h3>
+            <p class="card-lead">季節のチーズケーキとハーブティー。少しだけ特別な午後を過ごす店。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>スイーツ</li><li>静かめ</li><li>デート</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥1,000–1,500</dd></div><div><dt>席</dt><dd>2名席中心</dd></div><div><dt>名物</dt><dd>季節のチーズケーキ</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.11.17</span><a href="cafes/sumire.html" aria-label="菫菓子店を詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+
+        <article class="cafe-card" data-id="books" data-scenes="solo,work,friend" data-features="quiet,wifi,power,counter,night" data-distance="8" data-price="1300" data-date="2026-11-05" data-search="本棚とコーヒー ブックカフェ 読書 Wi-Fi 電源 夜">
+          <div class="card-visual visual-eight"><span>本に囲まれる夜</span><button class="save-button" type="button" data-save="books" data-cafe-name="本棚とコーヒー" aria-label="本棚とコーヒーを保存" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"></path></svg></button></div>
+          <div class="card-body">
+            <div class="card-topline"><span class="new-badge">夜まで</span><span>駅から徒歩8分</span></div>
+            <h3>本棚とコーヒー</h3>
+            <p class="card-lead">選書棚と大きな共同テーブル。読書にも仕事にも使える夜の居場所。</p>
+            <ul class="fit-tags" aria-label="おすすめ条件"><li>ひとり</li><li>作業</li><li>夜カフェ</li></ul>
+            <dl class="facts"><div><dt>予算目安</dt><dd>¥700–1,300</dd></div><div><dt>席</dt><dd>大テーブル / カウンター</dd></div><div><dt>設備</dt><dd>Wi-Fi · 電源</dd></div></dl>
+            <div class="card-footer"><span>確認 2026.11.05</span><a href="cafes/books.html" aria-label="本棚とコーヒーを詳しく見る">詳しく見る</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">☕</span>
+        <h3>条件に合うカフェがありませんでした</h3>
+        <p>条件をひとつ減らすと、候補が見つかるかもしれません。</p>
+        <button type="button" data-clear>条件をクリア</button>
+      </div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="guide-copy">
+        <p class="kicker">OUR STANDARD</p>
+        <h2 id="guide-title">「おすすめ」だけで、<br>終わらせない。</h2>
+        <p>カフェ選びで本当に知りたいのは、映えるかどうかだけではありません。にしカフェは、過ごし方を決める情報を、同じ基準で集めます。</p>
+      </div>
+      <ol class="standards">
+        <li><span>01</span><div><strong>利用シーンで確かめる</strong><p>ひとりで入りやすいか、会話しやすいか、作業に向くか。目的に沿って観察します。</p></div></li>
+        <li><span>02</span><div><strong>事実と感想を分ける</strong><p>営業時間や設備は事実として、静かさや居心地は訪問時の条件を添えて伝えます。</p></div></li>
+        <li><span>03</span><div><strong>確認日と情報源を残す</strong><p>いつ確認した情報かを表示し、古くなった情報に気づけるようにします。</p></div></li>
+      </ol>
+    </section>
+
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div>
+        <p class="kicker dark">NISHIOGI LETTER</p>
+        <h2 id="newsletter-title">週末の一軒を、金曜の夕方に。</h2>
+        <p>新しく確認したカフェと、西荻散歩の小さなきっかけを届けます。</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <label><span class="sr-only">メールアドレス</span><input type="email" placeholder="mail@example.com" required></label>
+        <button type="submit">登録する</button>
+        <p class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark">に</span><div><strong>にしカフェ</strong><p>今日の過ごし方から探す、西荻窪カフェガイド。</p></div></div>
+    <div class="footer-links"><a href="#finder">条件から探す</a><a href="#guide">掲載基準</a><a href="#top">ページ上部へ</a></div>
+    <p class="copyright">© 2026 にしカフェ · サンプルデータを使用したβ版</p>
+  </footer>
+
+</body>
+</html>
