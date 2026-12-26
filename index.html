@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="西荻窪のカフェを、ひとり時間・静かさ・作業・子連れなど、今日の過ごし方から探せるカフェ検索サイト。">
-  <meta name="theme-color" content="#173f35">
+  <meta name="theme-color" content="#1a85ba">
   <title>にしカフェ｜今日の過ごし方から、西荻窪のカフェを探す</title>
   <link rel="preload" href="assets/nishicafe-hero.png" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script defer src="saved-cafes.js"></script>
   <script defer src="app.js"></script>
@@ -82,28 +85,11 @@
       <div class="finder-inner">
         <div class="finder-intro">
           <p class="kicker">CAFÉ FINDER</p>
-          <h2 id="finder-title">今日の条件を教えてください。</h2>
+          <h2 id="finder-title">今日は何しにカフェに行く？</h2>
           <p>複数選択できます。すべての条件に合うカフェだけを表示します。</p>
         </div>
 
         <form class="filters" id="filters" aria-label="カフェの絞り込み条件">
-          <div class="search-row">
-            <label class="search-box">
-              <span class="sr-only">店名・特徴で検索</span>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
-              <input id="search" type="search" placeholder="店名・メニュー・特徴で検索">
-            </label>
-            <label class="select-wrap">
-              <span class="sr-only">並び順</span>
-              <select id="sort">
-                <option value="recommended">おすすめ順</option>
-                <option value="distance">駅から近い順</option>
-                <option value="price">予算が低い順</option>
-                <option value="freshness">確認日が新しい順</option>
-              </select>
-            </label>
-          </div>
-
           <fieldset>
             <legend>誰と・何をする？</legend>
             <div class="chip-row">
@@ -141,7 +127,7 @@
             <label>
               <span>予算</span>
               <select id="budget">
-                <option value="9999">指定なし</option>
+                <option value="9999">こだわらない</option>
                 <option value="1000">1,000円以内</option>
                 <option value="1500">1,500円以内</option>
                 <option value="2000">2,000円以内</option>
@@ -149,6 +135,25 @@
             </label>
             <button class="clear-button" type="reset">条件をクリア</button>
           </div>
+
+          <div class="search-row">
+            <label class="search-box">
+              <span class="sr-only">店名・特徴で検索</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+              <input id="search" type="search" placeholder="店名・メニュー・特徴で検索">
+            </label>
+            <label class="select-wrap">
+              <span class="sr-only">並び順</span>
+              <select id="sort">
+                <option value="recommended">おすすめ順</option>
+                <option value="distance">駅から近い順</option>
+                <option value="price">予算が低い順</option>
+                <option value="freshness">確認日が新しい順</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="search-submit" type="submit">これで調べる</button>
         </form>
       </div>
     </section>
@@ -175,7 +180,7 @@
             <h3>どんぐり舎</h3>
             <p class="card-lead">山小屋のような、やや暗めの喫茶店。コーヒーやトーストとともに、会話にもひとり時間にも浸れる。</p>
             <ul class="fit-tags" aria-label="おすすめ条件"><li>喫茶店</li><li>山小屋風</li><li>ひとり・会話</li></ul>
-            <dl class="facts"><div><dt>予算目安</dt><dd>未確認</dd></div><div><dt>営業時間</dt><dd>10:00–20:30</dd></div><div><dt>定休日</dt><dd>第2・第4水曜日</dd></div><div><dt>主なメニュー</dt><dd>コーヒー / トースト</dd></div><div><dt>支払い</dt><dd>現金のみ</dd></div><div><dt>席数</dt><dd>21席</dd></div><div><dt>設備</dt><dd>Wi-Fi・電源なし</dd></div><div><dt>作業利用</dt><dd>PC作業には不向きそう</dd></div></dl>
+            <dl class="facts"><div><dt>予算目安</dt><dd>未確認</dd></div><div><dt>営業時間</dt><dd>10:00–20:30</dd></div><div><dt>定休日</dt><dd>第2・第4水曜日</dd></div><div><dt>主なメニュー</dt><dd>コーヒー / トースト</dd></div><div><dt>支払い</dt><dd>現金のみ</dd></div><div><dt>席数</dt><dd>21席</dd></div></dl>
             <div class="card-footer"><span>確認 2026.12.09</span><a href="cafes/dongurisha.html" aria-label="どんぐり舎を詳しく見る">詳しく見る</a></div>
           </div>
         </article>

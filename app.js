@@ -74,6 +74,11 @@ function resetFilters() {
 filterForm.addEventListener('input', applyFilters);
 filterForm.addEventListener('change', applyFilters);
 filterForm.addEventListener('reset', event => { event.preventDefault(); resetFilters(); });
+filterForm.addEventListener('submit', event => {
+  event.preventDefault();
+  applyFilters();
+  document.querySelector('#results').scrollIntoView();
+});
 document.querySelector('[data-clear]').addEventListener('click', resetFilters);
 
 document.querySelectorAll('[data-preset]').forEach(button => {
