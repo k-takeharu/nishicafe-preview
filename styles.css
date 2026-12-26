@@ -215,7 +215,13 @@ footer.detail-footer { background: var(--white); }
 .detail-summary dt, .detail-section dt { color: var(--muted); font-size: .875rem; }
 .detail-summary dd { margin: 2px 0 0; font-weight: 700; }
 .detail-section { margin-bottom: 28px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); }
-.detail-section h2 { margin: 0 0 12px; color: var(--forest); font-family: var(--heading); font-size: 1.25rem; }
+.detail-section h2 { margin: 0; color: var(--forest); font-family: var(--heading); font-size: 1.25rem; }
+.detail-section > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; cursor: pointer; list-style: none; }
+.detail-section > summary::-webkit-details-marker { display: none; }
+.detail-section > summary::after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.detail-section:not([open]) > summary { margin-bottom: 0; }
+.detail-section:not([open]) > summary::after { transform: translateY(2px) rotate(-135deg); }
+.detail-section > summary:focus-visible { outline: 3px solid #f0a36f; outline-offset: 4px; }
 .detail-section dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
 .detail-section dl > div { min-width: 0; padding: 10px 0; border-top: 1px solid var(--line); }
 .detail-section dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
