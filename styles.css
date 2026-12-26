@@ -231,6 +231,9 @@ footer.detail-footer { background: var(--white); }
 .purpose svg { width: 44px; height: 44px; padding: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
 .purpose.is-active { color: var(--accent); }
 .purpose.is-active svg { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.cafe-map iframe { display: block; width: 100%; height: 360px; border: 0; border-radius: 4px; }
+.map-link { margin: 10px 0 0; font-size: .875rem; }
+.map-link a { color: var(--accent); font-weight: 700; text-underline-offset: .3em; }
 .cafe-photo-pending { margin: 0; color: var(--muted); }
 .cafe-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .cafe-photos figure { min-width: 0; margin: 0; }
